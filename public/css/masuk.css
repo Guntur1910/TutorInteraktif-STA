@@ -1,0 +1,50 @@
+:root { --card: #00a3a8; --card-ink: #006d72; --amber: #e8a33d; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body.gate {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    color: #fff;
+    line-height: 1.5;
+    background: #7ff5ec url("../images/login-bg.png") no-repeat right bottom / cover;
+    display: flex; align-items: center;
+    padding: 24px clamp(20px, 6vw, 110px);
+}
+
+.card {
+    width: min(560px, 100%);
+    padding: 28px 32px 30px;
+    border-radius: 28px;
+    background: var(--card);
+    text-align: center;
+}
+.card h1 { margin: 0 0 18px; font-size: clamp(26px, 3.2vw, 36px); font-weight: 700; }
+
+/* pilihan peran */
+.roles { display: flex; justify-content: center; gap: clamp(24px, 6vw, 64px); }
+.role {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    color: #fff; text-decoration: none; font-size: clamp(18px, 2vw, 24px);
+    border-radius: 18px; padding: 6px 8px;
+    transition: transform .15s ease;
+}
+.role img { width: clamp(96px, 11vw, 132px); height: auto; display: block; }
+.role:hover, .role:focus-visible { transform: scale(1.06); }
+.role:focus-visible, .login-form button:focus-visible, .back:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+/* form dosen */
+.login-form { text-align: left; }
+.login-form label { display: block; font-weight: 500; margin-bottom: 14px; }
+.login-form input {
+    display: block; width: 100%; margin-top: 6px; padding: 11px 14px;
+    font: inherit; color: #0e2a2e; background: #fff; border: 0; border-radius: 12px;
+}
+.login-form input:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.login-form button {
+    width: 100%; margin-top: 4px; padding: 11px 18px; cursor: pointer;
+    font: inherit; font-weight: 700; color: var(--card-ink); background: #fff; border: 0; border-radius: 12px;
+}
+.err-box { margin: 0 0 14px; padding: 9px 14px; border-radius: 10px; background: #fff; color: #8a1f14; font-size: 14px; }
+.back { display: inline-block; margin-top: 18px; color: #fff; font-size: 14px; }
+
+@media (max-width: 560px) { body.gate { align-items: flex-start; padding-top: 12vh; } }
+@media (prefers-reduced-motion: reduce) { .role { transition: none; } }
